@@ -3,7 +3,7 @@
 function parseBoardState(boardState) {
   const parts = boardState.split(/[\ ]+/)[0].split(/[\/]+/);
   let state = Array.from({ length: rows.length }, () => new Array);
-  
+
   for (let i = 0; i < parts.length; i++) {
     let row = parts[i];
     for (let j = 0; j < row.length; j++) {
@@ -61,14 +61,15 @@ function drawPieces() {
       let squareState = choosePiece(state[i][j]);
       if (squareState == "space") continue;
 
-      squareState = squareState.split(/[\ ]/);
-      console.log(squareState);
-      
+      const [color, piece] = squareState.split(/[\s/]+/);
+      if (!color || !piece) continue;
+
       const newPiece = document.createElement("img");
-      newPiece.classList.add("piece", squareState[0] == "white" ? "white-piece" : "black-piece");
-      newPiece.src = `assets/${squareState[1]}.svg`;
-      
-      const square = document.querySelector(`[data-square="${cols[j]}${rows[i]}"]`);
+      newPiece.classList.add("piece", color === "white" ? "white-piece" : "black-piece");
+      newPiece.src = `assets/${color}-${piece}.webp`;
+
+      console.log(i, j);
+      const square = document.querySelector(`[data-square="${cols[7-j]}${rows[7-i]}"]`);
       square.appendChild(newPiece);
     }
   }

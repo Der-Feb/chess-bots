@@ -3,7 +3,7 @@ let rows = [1, 2, 3, 4, 5, 6, 7, 8];
 let cols = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
 function drawBoard() {
-  if(alignment == 1) cols = cols.toReversed()
+  if (alignment == 1) cols = cols.toReversed();
   
   for (let i = 0; i < 8; i++) {
     for (let j = 0; j < 8; j++) {
@@ -15,7 +15,20 @@ function drawBoard() {
       
       const newSquare = document.createElement("div");
       newSquare.classList.add("square", isEven ? "square-odd" : "square-even");
-      newSquare.dataset.square = `${cols[colNdx-1]}${rows[rowNdx-1]}`;
+      newSquare.dataset.square = `${cols[colNdx - 1]}${rows[rowNdx - 1]}`;
+
+      newSquare.addEventListener("drop", function (e){
+        e.preventDefault();
+        if (!draggedPeace) return;
+
+        const existingPiece = newSquare.querySelector(".piece");
+        if (existingPiece && existingPiece !== draggedPiece) {
+            existingPiece.remove();
+          }
+        
+        newSquare.appendChild(draggedPiece);
+        draggedPiece = null;
+      })
       
       board.appendChild(newSquare);
   
