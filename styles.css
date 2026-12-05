@@ -5,6 +5,8 @@
 :root {
     --dark-color: #729553; /* greenish */
     --light-color: #EBEDD1; /* whitish */
+    --black-piece: "black";
+    --white-piece: "white";
 }
 
 .board {
@@ -47,7 +49,7 @@
     bottom: 3rem;
 }
 
-.column-label-1 {
+.column-label {
     left: 5rem;
     bottom: 3rem;
 }
@@ -55,4 +57,16 @@
 .column-label {
     left: 5rem;
     top: 3rem;
+}
+
+.piece {
+    width: 3rem;
+}
+
+.black-piece {
+    color: var(--black-piece);
+}
+
+.white-piece {
+    color: var(--white-piece);
 }

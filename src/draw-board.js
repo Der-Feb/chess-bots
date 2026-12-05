@@ -1,9 +1,9 @@
 
 let rows = [1, 2, 3, 4, 5, 6, 7, 8];
-let col = ["a", "b", "c", "d", "e", "f", "g", "h"];
+let cols = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
 function drawBoard() {
-  if(alignment == 1) col = col.toReversed()
+  if(alignment == 1) cols = cols.toReversed()
   
   for (let i = 0; i < 8; i++) {
     for (let j = 0; j < 8; j++) {
@@ -15,7 +15,7 @@ function drawBoard() {
       
       const newSquare = document.createElement("div");
       newSquare.classList.add("square", isEven ? "square-odd" : "square-even");
-      newSquare.dataset.square = `${col[colNdx]}${rows[rowNdx]}`;
+      newSquare.dataset.square = `${cols[colNdx-1]}${rows[rowNdx-1]}`;
       
       board.appendChild(newSquare);
   
@@ -31,7 +31,7 @@ function drawBoard() {
       if ((alignment == 1 && rowNdx == 1) || (alignment == 0 && rowNdx == 8)) {
         const newLabel = document.createElement("p");
         newLabel.classList.add("label", isEven ? "label-dark" : "label-light", "column-label");
-        newLabel.textContent = `${col[colNdx - 1]}`;
+        newLabel.textContent = `${cols[colNdx - 1]}`;
         
         newSquare.appendChild(newLabel)
       }
