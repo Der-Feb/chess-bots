@@ -1,2 +1,7 @@
+const board = document.getElementById("board");
+const myPiece = "white";
 
-console.log("Checking");
+// or 0 view for black
+// use it to flip the board
+const alignment = myPiece == "white" ? 1 : 0
+
